@@ -1,8 +1,12 @@
 import { google } from "googleapis";
 
+const rawKey = process.env.GOOGLE_PRIVATE_KEY_B64
+  ? Buffer.from(process.env.GOOGLE_PRIVATE_KEY_B64, "base64").toString("utf8")
+  : (process.env.GOOGLE_PRIVATE_KEY || "").replace(/\\n/g, "\n");
+
 const auth = new google.auth.JWT({
   email: process.env.GOOGLE_CLIENT_EMAIL,
-  key: (process.env.GOOGLE_PRIVATE_KEY || "").replace(/\\n/g, "\n"),
+  key: rawKey,
   scopes: ["https://www.googleapis.com/auth/calendar"],
 });
 
